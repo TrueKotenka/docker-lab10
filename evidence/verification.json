@@ -1,0 +1,107 @@
+{
+  "checked_at": "2026-11-26T17:38:58.267389+03:00",
+  "url": "https://localhost/",
+  "passed": true,
+  "compose_config_valid": true,
+  "nginx_config_check": "nginx: the configuration file /etc/nginx/nginx.conf syntax is ok\nnginx: configuration file /etc/nginx/nginx.conf test is successful",
+  "services": {
+    "app1": {
+      "container": "docker-lab10-app1-1",
+      "running": true,
+      "health": "healthy",
+      "user": "www:www",
+      "published_ports": {
+        "8080/tcp": null
+      },
+      "storage_read_only": true
+    },
+    "app2": {
+      "container": "docker-lab10-app2-1",
+      "running": true,
+      "health": "healthy",
+      "user": "www:www",
+      "published_ports": {
+        "8080/tcp": null
+      },
+      "storage_read_only": true
+    },
+    "nginx": {
+      "container": "docker-lab10-nginx-1",
+      "running": true,
+      "health": "healthy",
+      "user": "",
+      "published_ports": {
+        "443/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "443"
+          }
+        ],
+        "80/tcp": null
+      }
+    }
+  },
+  "tls": {
+    "version": "TLSv1.3",
+    "hostname_verified": true,
+    "subject_alt_name": [
+      [
+        "DNS",
+        "localhost"
+      ],
+      [
+        "IP Address",
+        "127.0.0.1"
+      ],
+      [
+        "IP Address",
+        "0:0:0:0:0:0:0:1"
+      ]
+    ],
+    "not_before": "Nov 26 14:23:43 2026 GMT",
+    "not_after": "Nov 26 14:23:43 2027 GMT"
+  },
+  "root_requests": {
+    "count": 20,
+    "sequence": [
+      "app1",
+      "app2",
+      "app1",
+      "app2",
+      "app1",
+      "app2",
+      "app1",
+      "app2",
+      "app1",
+      "app2",
+      "app1",
+      "app2",
+      "app1",
+      "app2",
+      "app1",
+      "app2",
+      "app1",
+      "app2",
+      "app1",
+      "app2"
+    ],
+    "counts": {
+      "app1": 10,
+      "app2": 10
+    },
+    "all_status_200": true,
+    "strictly_alternating": true
+  },
+  "auxiliary_requests": {
+    "favicon_status": 204,
+    "health_status": 200,
+    "root_sequence": [
+      "app1",
+      "app2",
+      "app1",
+      "app2"
+    ],
+    "rotation_preserved": true
+  },
+  "hello_alias_status": 200
+}

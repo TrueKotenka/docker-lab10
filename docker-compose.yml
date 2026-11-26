@@ -1,19 +1,42 @@
-version: '3'
 services:
   app1:
     build: ./app1
     volumes:
+      # Both applications read their shared template from this read-only mount.
       - ./storage:/storage:ro
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=2).read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
 
   app2:
     build: ./app2
     volumes:
       - ./storage:/storage:ro
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/', timeout=2).read()"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
 
   nginx:
     build: ./nginx
     ports:
-    - "445:445"
+      # https://localhost uses port 443; backend ports remain internal.
+      - "127.0.0.1:443:443"
     depends_on:
-      - app1
-      - app2
+      # Starting a container is not the same as a successful HTTP response.
+      app1:
+        condition: service_healthy
+      app2:
+        condition: service_healthy
+    healthcheck:
+      # A local endpoint checks HTTPS without advancing the backend rotation.
+      test: ["CMD", "wget", "--no-check-certificate", "--spider", "--quiet", "https://127.0.0.1/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s

@@ -1,0 +1,19 @@
+# Explicit config keeps certificate renewal independent of the host OpenSSL path.
+[req]
+prompt = no
+distinguished_name = subject
+x509_extensions = server_certificate
+
+[subject]
+CN = localhost
+
+[server_certificate]
+basicConstraints = critical,CA:FALSE
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = serverAuth
+subjectAltName = @names
+
+[names]
+DNS.1 = localhost
+IP.1 = 127.0.0.1
+IP.2 = ::1
